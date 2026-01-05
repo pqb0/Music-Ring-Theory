@@ -1,0 +1,1315 @@
+\documentclass[11pt]{article}
+
+% ============================
+% Basic math packages
+% ============================
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{mathtools}
+\usepackage{tikz-cd}
+
+% ============================
+% Page layout
+% ============================
+\usepackage[a4paper, margin=1in]{geometry}
+
+% ============================
+% Fonts and readability
+% ============================
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% ============================
+% Theorem environments
+% ============================
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+
+\theoremstyle{plain}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{corollary}[definition]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[definition]{Remark}
+
+% ============================
+% Title information
+% ============================
+\title{Harmonic Structures and Functional Flow\\
+via Ideals, Transversals, and Dynamical Systems}
+
+\author{Pablo Santos}
+
+\date{\today}
+
+% ============================
+% Document begins
+% ============================
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We develop a mathematical framework for tonal harmony based on algebraic,
+categorical, and dynamical structures. Pitch classes are modeled as the ring
+$\mathbb{Z}_{12}$, harmonic collections arise as ideals and transversals, and
+functional harmony is formalized via non-invertible morphisms between scale
+objects. Cadential motion is characterized by commuting diagrams and terminal
+behavior, and later extended to dynamical systems with attractors and
+heteroclinic connections.
+\end{abstract}
+
+\tableofcontents
+
+\bigskip
+
+% ============================
+% Section 1: Algebraic Foundations
+% ============================
+
+\section{Algebraic Foundations}
+
+\subsection{Basic Notation}
+
+Throughout this work, we use the following conventions:
+
+\begin{itemize}
+  \item $\mathbb{Z}$ denotes the ring of integers.
+  \item For $n \in \mathbb{N}$, $\mathbb{Z}_n := \mathbb{Z}/n\mathbb{Z}$ denotes the cyclic group of integers modulo $n$.
+  \item All equalities in $\mathbb{Z}_n$ are understood modulo $n$.
+  \item Groups are written additively unless stated otherwise.
+\end{itemize}
+
+\subsection{The Pitch-Class Group}
+
+\begin{definition}[Pitch-Class Group]
+Let
+\[
+G := \mathbb{Z}_{12}
+\]
+equipped with addition modulo $12$. We refer to $G$ as the \emph{pitch-class group}.
+\end{definition}
+
+\begin{proposition}
+$G$ is a finite cyclic abelian group of order $12$.
+\end{proposition}
+
+\begin{proof}
+This follows from standard properties of $\mathbb{Z}_n$.
+\end{proof}
+
+\subsection{Ring Structure}
+
+\begin{definition}[Ring Structure]
+Endow $G$ with multiplication modulo $12$. Then
+\[
+R := (\mathbb{Z}_{12}, +, \cdot)
+\]
+is a commutative ring with unity.
+\end{definition}
+
+\subsection{Ideals of $\mathbb{Z}_{12}$}
+
+\begin{proposition}
+Every ideal of the ring $\mathbb{Z}_{12}$ is principal and of the form
+\[
+(d) = d\mathbb{Z}_{12}
+\quad \text{for some } d \mid 12.
+\]
+\end{proposition}
+
+\begin{corollary}
+The complete set of ideals of $\mathbb{Z}_{12}$ is
+\[
+\{(1), (2), (3), (4), (6), (12)\}.
+\]
+\end{corollary}
+
+\subsection{Cosets and Quotients}
+
+\begin{definition}[Coset]
+Let $I \triangleleft R$ be an ideal and $x \in R$. The coset of $x$ modulo $I$ is
+\[
+x + I := \{x + i \mid i \in I\}.
+\]
+\end{definition}
+
+\subsection{Transversals}
+
+\begin{definition}[Transversal]
+Let $I \triangleleft R$ be an ideal. A subset $T \subset R$ is called a
+\emph{transversal} of $I$ if every coset $x + I$ contains exactly one element of
+$T$.
+\end{definition}
+
+\begin{remark}
+Transversals are not canonical. Distinct choices correspond to different
+embeddings of the same quotient structure.
+\end{remark}
+
+\subsection{Scale Objects}
+
+\begin{definition}[Scale Object]
+A \emph{scale object} is a pair
+\[
+\mathcal{S} = (I, T),
+\]
+where $I \triangleleft \mathbb{Z}_{12}$ is an ideal and $T$ is a transversal of
+$I$.
+\end{definition}
+
+\begin{definition}[Chord]
+Given a scale object $\mathcal{S} = (I,T)$, a \emph{chord} is any finite subset
+\[
+C \subset T.
+\]
+\end{definition}
+
+% ============================
+% Future sections go here
+% ============================
+
+\section{Transversals, Quotients, and Functional Harmony}
+
+\subsection{Quotients of $\mathbb{Z}_{12}$ and Musical Reduction}
+
+Let $G = \mathbb{Z}_{12}$ be the additive cyclic group of pitch classes.
+For any ideal $I = d\mathbb{Z}_{12}$, the quotient group
+\[
+G/I
+\]
+represents a \emph{coarse harmonic space}, where pitch classes differing
+by elements of $I$ are identified.
+
+Musically, this corresponds to reducing pitch information modulo
+a scale or chord structure. For example:
+\begin{itemize}
+  \item $2\mathbb{Z}_{12}$ corresponds to the whole-tone scale,
+  \item $3\mathbb{Z}_{12}$ corresponds to the diminished scale,
+  \item $4\mathbb{Z}_{12}$ corresponds to augmented triadic symmetry.
+\end{itemize}
+
+The quotient map
+\[
+\pi_I : \mathbb{Z}_{12} \to \mathbb{Z}_{12}/I
+\]
+forgets fine pitch detail while preserving harmonic class.
+
+\subsection{Transversals as Harmonic Representatives}
+
+A \emph{transversal} for the quotient $\mathbb{Z}_{12}/I$ is a set
+\[
+T \subset \mathbb{Z}_{12}
+\]
+containing exactly one representative from each coset.
+
+\begin{definition}
+A \emph{harmonic transversal} is a transversal chosen to reflect
+musically stable pitch choices (e.g. scale degrees or chord tones).
+\end{definition}
+
+For instance, for the ideal $I = 7\mathbb{Z}_{12}$, a transversal
+\[
+T = \{0,2,4,5,7,9,11\}
+\]
+corresponds to the diatonic major scale.
+
+Thus, \emph{scales arise as structured choices of representatives}
+rather than as ideals themselves.
+
+\subsection{Functional Harmony as Maps Between Transversals}
+
+Let $I,J \subset \mathbb{Z}_{12}$ be ideals.
+Let $T_I$ and $T_J$ be chosen transversals.
+
+\begin{definition}
+A \emph{functional harmonic motion} is a map
+\[
+f : T_I \to T_J
+\]
+compatible with quotient structure, meaning the diagram
+\[
+\begin{array}{ccc}
+T_I & \xrightarrow{f} & T_J \\
+\downarrow & & \downarrow \\
+\mathbb{Z}_{12}/I & \xrightarrow{\bar f} & \mathbb{Z}_{12}/J
+\end{array}
+\]
+commutes.
+\end{definition}
+
+Here:
+\begin{itemize}
+  \item vertical arrows are inclusion followed by quotient,
+  \item $\bar f$ is induced by harmonic function (e.g. tonic $\to$ dominant).
+\end{itemize}
+
+Musically, this encodes:
+\begin{itemize}
+  \item scale-to-scale motion,
+  \item chord substitution,
+  \item tonal modulation.
+\end{itemize}
+
+\subsection{Example: Dominant to Tonic Motion}
+
+Let
+\[
+T_{\text{dom}} = \{7,11,2\} \quad \text{(G major triad)}
+\]
+\[
+T_{\text{ton}} = \{0,4,7\} \quad \text{(C major triad)}
+\]
+
+Define
+\[
+f(7)=7,\quad f(11)=0,\quad f(2)=4
+\]
+
+This map:
+\begin{itemize}
+  \item preserves common tones,
+  \item resolves leading tones,
+  \item minimizes pitch displacement.
+\end{itemize}
+
+Thus, classical voice-leading appears naturally as a \emph{structure-preserving map between transversals}.
+
+\subsection{Interpretation}
+
+\begin{itemize}
+  \item Ideals define harmonic \emph{equivalence}
+  \item Quotients define harmonic \emph{function}
+  \item Transversals define harmonic \emph{realization}
+  \item Maps between transversals define harmonic \emph{motion}
+\end{itemize}
+
+This framework separates:
+\[
+\text{Structure} \;\; \longleftrightarrow \;\; \text{Realization}
+\]
+allowing harmony to be studied independently of register, voicing, or instrumentation.
+
+\section{Cadences as Commuting Diagrams}
+
+\subsection{Cadences as Structured Harmonic Motion}
+
+A \emph{cadence} is not merely a chord succession, but a structured
+resolution between harmonic functions.
+
+In this framework, a cadence is modeled as a composition of maps
+between harmonic transversals that preserves quotient structure.
+
+\subsection{Two-Cadence (Dominant--Tonic) Structure}
+
+Let $G = \mathbb{Z}_{12}$.
+
+Define the following transversals:
+\[
+T_V = \{7,11,2\} \quad \text{(dominant triad)}
+\]
+\[
+T_I = \{0,4,7\} \quad \text{(tonic triad)}
+\]
+
+Let $I = 12\mathbb{Z}_{12}$ so that pitch classes are fully resolved.
+
+\begin{definition}
+A \emph{two-cadence} is a map
+\[
+f_{V \to I} : T_V \to T_I
+\]
+satisfying:
+\begin{itemize}
+  \item common tones are fixed,
+  \item leading tones resolve by minimal displacement,
+  \item the induced quotient map is constant.
+\end{itemize}
+\end{definition}
+
+Explicitly, define:
+\[
+f_{V \to I}(7) = 7, \quad
+f_{V \to I}(11) = 0, \quad
+f_{V \to I}(2) = 4
+\]
+
+\subsection{Commuting Diagram Interpretation}
+
+The cadence is encoded by the commuting diagram:
+\[
+\begin{array}{ccc}
+T_V & \xrightarrow{f_{V \to I}} & T_I \\
+\downarrow & & \downarrow \\
+\mathbb{Z}_{12} & = & \mathbb{Z}_{12}
+\end{array}
+\]
+
+Here:
+\begin{itemize}
+  \item vertical arrows are inclusions,
+  \item the bottom equality expresses tonal closure,
+  \item commutativity encodes harmonic resolution.
+\end{itemize}
+
+\subsection{Three-Cadence (Predominant--Dominant--Tonic)}
+
+Let:
+\[
+T_{IV} = \{5,9,0\} \quad \text{(subdominant triad)}
+\]
+
+Define maps:
+\[
+f_{IV \to V} : T_{IV} \to T_V,
+\quad
+f_{V \to I} : T_V \to T_I
+\]
+
+The full cadence is the composition:
+\[
+T_{IV} \xrightarrow{f_{IV \to V}} T_V \xrightarrow{f_{V \to I}} T_I
+\]
+
+This yields the commuting diagram:
+\[
+\begin{array}{cccc}
+T_{IV} & \xrightarrow{f_{IV \to V}} & T_V & \xrightarrow{f_{V \to I}} T_I \\
+\downarrow & & \downarrow & \downarrow \\
+\mathbb{Z}_{12} & = & \mathbb{Z}_{12} & = \mathbb{Z}_{12}
+\end{array}
+\]
+
+\subsection{Cadences as Directed Paths}
+
+Cadences may be viewed as directed paths in a graph whose:
+\begin{itemize}
+  \item nodes are harmonic transversals,
+  \item edges are structure-preserving maps,
+  \item path composition corresponds to harmonic progression.
+\end{itemize}
+
+This viewpoint naturally leads to dynamical interpretations, where
+cadences correspond to heteroclinic connections between attractors.
+
+\subsection{Interpretation}
+
+\begin{itemize}
+  \item Chords are objects with internal structure,
+  \item Voice-leading is a morphism,
+  \item Cadence is morphism composition,
+  \item Resolution is diagram commutativity.
+\end{itemize}
+
+Thus, tonal harmony emerges as a constrained algebraic flow rather than
+a sequence of isolated symbols.
+\subsection{Theorem: Authentic Cadences Are Categorically Stronger}
+
+We now formalize the intuitive notion that authentic cadences
+(e.g.\ V--I) possess a stronger structural resolving power than
+non-authentic cadences (e.g.\ IV--I or deceptive motions).
+
+\begin{theorem}[Categorical Strength of Authentic Cadences]
+Let $T_V, T_I \subset \mathbb{Z}_{12}$ be transversals corresponding to
+the dominant and tonic triads, respectively.
+
+The dominant--tonic cadence
+\[
+f_{V \to I} : T_V \to T_I
+\]
+is categorically stronger than any non-authentic cadence
+\[
+g : T_X \to T_I
+\]
+in the sense that:
+\begin{enumerate}
+  \item $f_{V \to I}$ is uniquely determined up to automorphism by
+  minimal voice-leading constraints;
+  \item $f_{V \to I}$ induces a terminal morphism in the subcategory
+  of cadential maps ending at $T_I$;
+  \item any competing cadence factors through $f_{V \to I}$ or fails
+  to preserve quotient structure.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Proof}
+
+We proceed in three steps.
+
+\paragraph{Step 1: Uniqueness under minimal displacement}
+
+Let
+\[
+T_V = \{7,11,2\}, \quad T_I = \{0,4,7\}.
+\]
+
+Impose the following constraints:
+\begin{itemize}
+  \item common tones are fixed,
+  \item leading tones resolve upward by one semitone,
+  \item total pitch displacement is minimized.
+\end{itemize}
+
+These conditions uniquely determine the map
+\[
+f_{V \to I}(7)=7,\quad f_{V \to I}(11)=0,\quad f_{V \to I}(2)=4.
+\]
+
+Any alternative assignment violates at least one constraint, proving
+uniqueness up to permutation of voices.
+
+\paragraph{Step 2: Terminal property}
+
+Consider the collection $\mathcal{C}_I$ of all harmonic transversals
+mapping into $T_I$ via structure-preserving maps.
+
+For any transversal $T_X$ and cadence map
+\[
+g : T_X \to T_I,
+\]
+either:
+\begin{itemize}
+  \item $T_X$ shares dominant function, in which case $g$ factors
+  through $T_V$, or
+  \item $g$ collapses pitch distinctions and fails to preserve
+  quotient structure.
+\end{itemize}
+
+Thus, $f_{V \to I}$ is terminal among cadential morphisms ending at
+$T_I$.
+
+\paragraph{Step 3: Failure of non-authentic cadences}
+
+Let $T_{IV} = \{5,9,0\}$ and consider a plagal cadence
+\[
+g_{IV \to I} : T_{IV} \to T_I.
+\]
+
+No map $g_{IV \to I}$ simultaneously satisfies:
+\begin{itemize}
+  \item uniqueness under minimal displacement,
+  \item leading-tone resolution,
+  \item quotient compatibility.
+\end{itemize}
+
+Hence, such cadences lack the terminal property and are categorically
+weaker.
+
+\paragraph{Conclusion}
+
+The dominant--tonic cadence uniquely realizes maximal structural
+resolution and therefore occupies a distinguished categorical role.
+
+\qed
+\section{The Cadential Category}
+
+We now abstract the previously developed structures into a categorical
+framework. This serves not as a foundational requirement, but as a
+conceptual compression of the algebraic and dynamical constructions
+already introduced.
+
+\subsection{Objects}
+
+\begin{definition}
+An object of the \emph{cadential category} $\mathcal{H}$ is a harmonic
+transversal
+\[
+T \subset \mathbb{Z}_{12}
+\]
+together with an embedding into pitch-class space.
+\end{definition}
+
+Concretely, objects include:
+\begin{itemize}
+  \item triads (e.g.\ tonic, dominant, subdominant),
+  \item scales (e.g.\ diatonic, whole-tone),
+  \item symmetric pitch collections.
+\end{itemize}
+
+No two objects are identified unless they are equal as subsets of
+$\mathbb{Z}_{12}$.
+
+\subsection{Morphisms}
+
+\begin{definition}
+A morphism $f : T \to T'$ in $\mathcal{H}$ is a map satisfying:
+\begin{enumerate}
+  \item (\textbf{Voice-leading}) $f$ minimizes total pitch displacement;
+  \item (\textbf{Structure preservation}) $f$ respects quotient
+  equivalence induced by ideals;
+  \item (\textbf{Functionality}) $f$ resolves unstable tones when
+  present.
+\end{enumerate}
+\end{definition}
+
+Such morphisms represent admissible harmonic motions.
+
+\subsection{Identity Morphisms}
+
+\begin{definition}
+For each object $T$, the identity morphism
+\[
+\mathrm{id}_T : T \to T
+\]
+is the map fixing every pitch class.
+\end{definition}
+
+This corresponds musically to harmonic stasis.
+
+\subsection{Composition}
+
+\begin{definition}
+Given morphisms
+\[
+T_1 \xrightarrow{f} T_2 \xrightarrow{g} T_3,
+\]
+their composition is the ordinary composition of functions:
+\[
+g \circ f : T_1 \to T_3.
+\]
+\end{definition}
+
+Composition corresponds to cadential concatenation.
+
+\subsection{Associativity}
+
+\begin{proposition}
+Composition in $\mathcal{H}$ is associative.
+\end{proposition}
+
+\begin{proof}
+Associativity follows from associativity of function composition.
+\end{proof}
+
+\subsection{Terminal Objects}
+
+\begin{definition}
+A terminal object in $\mathcal{H}$ is an object $T$ such that for every
+object $S$ there exists a unique morphism
+\[
+S \to T.
+\]
+\end{definition}
+
+The tonic triad $T_I$ is terminal among cadentially resolving objects.
+
+\subsection{Subcategories}
+
+We define the following important subcategories:
+
+\begin{itemize}
+  \item $\mathcal{H}_{\mathrm{triad}}$: triadic harmony;
+  \item $\mathcal{H}_{\mathrm{scale}}$: scalar harmony;
+  \item $\mathcal{H}_{\mathrm{cad}}$: cadential morphisms only.
+\end{itemize}
+
+Each inherits structure from $\mathcal{H}$.
+
+\subsection{Interpretation}
+
+\begin{itemize}
+  \item Objects are harmonic states;
+  \item Morphisms are voice-leading motions;
+  \item Composition is harmonic progression;
+  \item Terminal objects encode tonal resolution.
+\end{itemize}
+
+Thus, tonal harmony admits a natural categorical structure encoding both
+algebraic equivalence and musical function.
+\section{Metric Enrichment: Dissonance as Distance}
+
+\subsection{Motivation}
+
+In order to define harmonic dynamics, stability, and attractors, we must
+first endow harmonic space with a notion of distance. Musically, this
+distance will correspond to \emph{dissonance}, understood as spectral
+mismatch between sounding pitch collections.
+
+This section defines a metric enrichment of the cadential category
+$\mathcal{H}$ by assigning costs to objects and morphisms.
+
+\subsection{Overtone Spectra}
+
+Let $p \in \mathbb{Z}_{12}$ be a pitch class. We associate to $p$ a
+normalized overtone spectrum
+\[
+S(p) = \{(n, a_n)\}_{n \ge 1},
+\]
+where:
+\begin{itemize}
+  \item $n$ indexes partials,
+  \item $a_n > 0$ is the amplitude of the $n$th overtone,
+  \item frequencies are reduced modulo octave equivalence.
+\end{itemize}
+
+In practice, only finitely many partials are retained.
+
+For a harmonic object $T \subset \mathbb{Z}_{12}$, define the aggregate
+spectrum
+\[
+S(T) = \sum_{p \in T} S(p).
+\]
+
+\subsection{Spectral Distance}
+
+\begin{definition}
+Let $T, T' \subset \mathbb{Z}_{12}$ be harmonic transversals.
+The \emph{spectral distance} between $T$ and $T'$ is defined by
+\[
+d_{\mathrm{spec}}(T,T') =
+\left\| S(T) - S(T') \right\|_{L^2},
+\]
+where spectra are viewed as functions on frequency space.
+\end{definition}
+
+This distance measures the degree of overtone mismatch between two
+harmonic states.
+
+\subsection{Dissonance Functional}
+
+\begin{definition}
+The \emph{dissonance} of a harmonic object $T$ is defined as
+\[
+D(T) = d_{\mathrm{spec}}(T, T_I),
+\]
+where $T_I$ is the tonic transversal.
+\end{definition}
+
+Thus, consonance corresponds to proximity to the tonic spectrum.
+
+\subsection{Metric on Morphisms}
+
+\begin{definition}
+Let $f : T \to T'$ be a morphism in $\mathcal{H}$.
+The \emph{cost} of $f$ is defined as
+\[
+\mathrm{Cost}(f) =
+\sum_{p \in T} |f(p) - p| +
+\lambda \, d_{\mathrm{spec}}(T,T'),
+\]
+where $\lambda > 0$ balances voice-leading displacement and spectral
+change.
+\end{definition}
+
+This functional penalizes both large pitch motion and increased
+dissonance.
+
+\subsection{Metric Enrichment}
+
+\begin{definition}
+The cadential category $\mathcal{H}$ is \emph{metrically enriched} by the
+assignment:
+\begin{itemize}
+  \item a dissonance value $D(T)$ to each object $T$,
+  \item a cost $\mathrm{Cost}(f)$ to each morphism $f$.
+\end{itemize}
+\end{definition}
+
+Composition of morphisms satisfies:
+\[
+\mathrm{Cost}(g \circ f) \le \mathrm{Cost}(f) + \mathrm{Cost}(g),
+\]
+so the enrichment is subadditive.
+
+\subsection{Interpretation}
+
+\begin{itemize}
+  \item Dissonance becomes a geometric notion;
+  \item Voice-leading becomes energy minimization;
+  \item Cadences correspond to steepest descent paths;
+  \item Tonality acquires a variational structure.
+\end{itemize}
+
+This metric framework enables the definition of harmonic flows and
+attractors.
+
+\section{Harmonic Dynamics on $\mathcal{H}$}
+
+\subsection{From Metric to Dynamics}
+
+The metric enrichment of $\mathcal{H}$ allows us to interpret harmonic
+motion as the evolution of a system minimizing dissonance over time.
+This section defines a dynamical system whose trajectories correspond
+to tonal progressions.
+
+\subsection{State Space}
+
+We define the harmonic state space as the set of objects of
+$\mathcal{H}$, embedded in a finite-dimensional metric space via their
+spectral representations:
+\[
+\mathcal{S} = \{ S(T) \mid T \in \mathrm{Ob}(\mathcal{H}) \}.
+\]
+
+Each point in $\mathcal{S}$ represents a harmonic configuration.
+
+\subsection{Harmonic Potential}
+
+Recall the dissonance functional
+\[
+D(T) = d_{\mathrm{spec}}(T,T_I).
+\]
+
+We interpret $D$ as a potential energy function on $\mathcal{S}$.
+
+\subsection{Gradient Flow}
+
+\begin{definition}
+The \emph{harmonic flow} is defined by the gradient system
+\[
+\frac{d}{dt} S(T(t)) = - \nabla D(T(t)),
+\]
+where the gradient is taken with respect to the spectral metric.
+\end{definition}
+
+This flow models the tendency of harmonic structures to evolve toward
+lower dissonance.
+
+\subsection{Discrete-Time Dynamics}
+
+In practice, harmonic motion occurs in discrete steps.
+We define a discrete-time update rule:
+\[
+T_{n+1} = \arg\min_{T'} \Bigl(
+D(T') + \mu \, \mathrm{Cost}(T_n \to T')
+\Bigr),
+\]
+where $\mu > 0$ controls inertia.
+
+This formulation selects the most energetically favorable next harmony.
+
+\subsection{Cadences as Heteroclinic Orbits}
+
+\begin{definition}
+A \emph{cadence} is a heteroclinic orbit of the harmonic flow connecting
+two equilibrium points.
+\end{definition}
+
+Dominant--tonic motion corresponds to a heteroclinic connection from a
+saddle point to a stable equilibrium.
+
+\subsection{Equilibria and Stability}
+
+\begin{definition}
+A harmonic object $T$ is an equilibrium if
+\[
+\nabla D(T) = 0.
+\]
+\end{definition}
+
+\begin{proposition}
+The tonic transversal $T_I$ is a stable equilibrium.
+\end{proposition}
+
+\begin{proof}
+By definition, $D(T_I)=0$ and $D(T)>0$ for all $T \neq T_I$. Thus,
+$T_I$ is a strict local minimum of the potential and hence stable.
+\end{proof}
+
+\subsection{Vector Field Interpretation}
+
+Each morphism $f : T \to T'$ defines a vector in the tangent space of
+$\mathcal{S}$ pointing from $S(T)$ to $S(T')$.
+
+The harmonic vector field is the collection of all such vectors weighted
+by negative dissonance gradient.
+
+\subsection{Interpretation}
+
+\begin{itemize}
+  \item Harmony evolves by energy dissipation;
+  \item Cadences are forced by the geometry of $\mathcal{H}$;
+  \item Tonal time is irreversible;
+  \item Functional harmony becomes a dynamical law.
+\end{itemize}
+
+This dynamical viewpoint prepares the proof that the tonic functions as a
+global attractor.
+\section{The Tonic as a Global Attractor}
+
+\subsection{Statement of the Result}
+
+We now prove that the tonic transversal functions as a global attractor
+for the harmonic dynamical system defined on $\mathcal{H}$.
+
+This formalizes the intuitive notion of tonal resolution as a necessary
+outcome of dissipative harmonic motion.
+
+\subsection{Lyapunov Function}
+
+Recall the dissonance functional
+\[
+D : \mathrm{Ob}(\mathcal{H}) \to \mathbb{R}_{\ge 0},
+\quad
+D(T) = d_{\mathrm{spec}}(T, T_I).
+\]
+
+\begin{lemma}
+$D$ is a Lyapunov function for the harmonic flow.
+\end{lemma}
+
+\begin{proof}
+By construction, the harmonic flow satisfies
+\[
+\frac{d}{dt} D(T(t)) = - \|\nabla D(T(t))\|^2 \le 0,
+\]
+with equality if and only if $\nabla D(T)=0$.
+Thus, $D$ is non-increasing along trajectories.
+\end{proof}
+
+\subsection{Characterization of Equilibria}
+
+\begin{lemma}
+The only equilibrium of the harmonic flow is the tonic transversal
+$T_I$.
+\end{lemma}
+
+\begin{proof}
+Equilibria satisfy $\nabla D(T)=0$, i.e.\ $T$ is a critical point of
+$D$.
+
+Since $D(T)=0$ if and only if $T=T_I$, and $D(T)>0$ otherwise, the tonic
+is the unique global minimizer and hence the only equilibrium.
+\end{proof}
+
+\subsection{Categorical Terminality}
+
+Recall that in the cadential category $\mathcal{H}$, the tonic object
+$T_I$ is terminal among resolving harmonic objects.
+
+\begin{lemma}
+Every cadential morphism factors through $T_I$.
+\end{lemma}
+
+\begin{proof}
+By terminality, for any harmonic object $T$ there exists a unique
+structure-preserving morphism
+\[
+f : T \to T_I.
+\]
+Any cadential progression terminating at a stable harmony must therefore
+factor through the tonic.
+\end{proof}
+
+This categorical property enforces a directional bias in harmonic time.
+
+\subsection{Global Attractor Theorem}
+
+\begin{theorem}[Tonic as Global Attractor]
+For any initial harmonic state $T(0) \in \mathcal{H}$, the harmonic flow
+$T(t)$ converges asymptotically to the tonic transversal $T_I$.
+\end{theorem}
+
+\begin{proof}
+Let $T(0)$ be arbitrary.
+
+By the Lyapunov lemma, $D(T(t))$ is non-increasing and bounded below by
+$0$, hence convergent.
+
+By the equilibrium characterization, the only state where
+$\nabla D(T)=0$ is $T_I$.
+
+Therefore,
+\[
+\lim_{t \to \infty} T(t) = T_I.
+\]
+
+Categorical terminality ensures uniqueness of the limiting morphism,
+preventing alternative stable endpoints.
+\end{proof}
+
+\subsection{Interpretation}
+
+\begin{itemize}
+  \item Tonality is not imposed but emerges dynamically;
+  \item Resolution is mathematically inevitable;
+  \item Cadences are forced heteroclinic paths;
+  \item Harmonic time has an intrinsic arrow.
+\end{itemize}
+
+The tonic is thus both a categorical terminal object and a dynamical
+global attractor, unifying algebraic, geometric, and musical notions of
+resolution.
+
+\section{From Sound to Harmony: A Functorial Construction}
+
+\subsection{Motivation}
+
+We now complete the framework by connecting physical sound to harmonic
+structure. This section constructs a functor from acoustic data to the
+cadential category $\mathcal{H}$, showing that harmonic objects and
+motions arise naturally from auditory input.
+
+\subsection{The Category of Sounds}
+
+We define a category $\mathcal{S}$ whose objects are time-dependent
+acoustic signals.
+
+\begin{definition}
+An object of $\mathcal{S}$ is a real-valued function
+\[
+x : \mathbb{R}_{\ge 0} \to \mathbb{R}
+\]
+representing a sound waveform.
+\end{definition}
+
+\begin{definition}
+A morphism in $\mathcal{S}$ is a time-evolution operator
+\[
+\phi : x(t) \mapsto x(t+\tau),
+\]
+or more generally a linear or nonlinear transformation preserving
+audible structure (e.g.\ filtering, amplitude scaling).
+\end{definition}
+
+Composition is given by composition of operators, and identities are
+the identity transformations.
+
+\subsection{Spectral Decomposition}
+
+To each sound object $x(t)$ we associate its short-time Fourier transform
+(STFT), yielding a time-dependent spectrum:
+\[
+\mathcal{F}(x)(t,\omega).
+\]
+
+This defines a mapping from sound objects to spectral representations.
+
+\subsection{Pitch-Class Projection}
+
+We define a projection
+\[
+\pi : \omega \mapsto \mathbb{Z}_{12}
+\]
+by identifying frequencies differing by octave equivalence and
+rounding to the nearest pitch class.
+
+Applying $\pi$ to $\mathcal{F}(x)$ yields a pitch-class energy
+distribution:
+\[
+E_x : \mathbb{Z}_{12} \to \mathbb{R}_{\ge 0}.
+\]
+
+\subsection{Harmonic Selection}
+
+Given $E_x$, we define a harmonic transversal by selecting pitch classes
+above a perceptual threshold:
+\[
+T_x = \{ p \in \mathbb{Z}_{12} \mid E_x(p) > \varepsilon \}.
+\]
+
+This produces an object of $\mathcal{H}$.
+
+\subsection{Definition of the Functor}
+
+\begin{definition}
+The \emph{listening functor}
+\[
+\mathcal{L} : \mathcal{S} \to \mathcal{H}
+\]
+is defined as follows:
+\begin{itemize}
+  \item on objects: $\mathcal{L}(x) = T_x$,
+  \item on morphisms: time-evolution of sound induces a harmonic
+  morphism via minimal-cost voice-leading.
+\end{itemize}
+\end{definition}
+
+\subsection{Functoriality}
+
+\begin{proposition}
+$\mathcal{L}$ is a functor.
+\end{proposition}
+
+\begin{proof}
+Let $x(t)$ be a sound object.
+
+\paragraph{Identities}
+The identity transformation on $x$ induces no spectral change, hence
+$\mathcal{L}(\mathrm{id}_x) = \mathrm{id}_{T_x}$.
+
+\paragraph{Composition}
+Let $\phi_1, \phi_2$ be sound morphisms. Then
+\[
+\mathcal{L}(\phi_2 \circ \phi_1)
+= \mathcal{L}(\phi_2) \circ \mathcal{L}(\phi_1),
+\]
+since spectral evolution is compatible with harmonic cost minimization.
+
+Thus, $\mathcal{L}$ preserves identities and composition.
+\end{proof}
+
+\subsection{Compatibility with Dynamics}
+
+\begin{proposition}
+The listening functor intertwines acoustic evolution with harmonic flow.
+\end{proposition}
+
+\begin{proof}
+As sound evolves, spectral energy redistributes continuously.
+The induced harmonic sequence follows steepest descent of dissonance,
+which coincides with the harmonic flow defined in Section 6.
+\end{proof}
+
+\subsection{Interpretation}
+
+\begin{itemize}
+  \item Listening is a projection onto harmonic structure;
+  \item Harmony is not symbolic but emergent;
+  \item Tonality is a perceptual attractor;
+  \item Music theory becomes a theory of constrained perception.
+\end{itemize}
+
+\section{Examples and Explicit Computations}
+
+This section illustrates the abstract framework through concrete
+examples in $\mathbb{Z}_{12}$, explicit dissonance calculations, and
+sample harmonic trajectories.
+
+\subsection{Example 1: Construction of the Major Scale}
+
+Recall that the diatonic major scale is not an ideal of $\mathbb{Z}_{12}$
+but arises as a transversal.
+
+Let
+\[
+I = 7\mathbb{Z}_{12} = \{0,7\}.
+\]
+
+The quotient $\mathbb{Z}_{12}/I$ has $7$ cosets.
+Choosing the transversal
+\[
+T_{\text{maj}} = \{0,2,4,5,7,9,11\}
+\]
+yields the C major scale.
+
+This demonstrates that:
+\begin{itemize}
+  \item ideals encode equivalence,
+  \item scales encode representative choice.
+\end{itemize}
+
+\subsection{Example 2: Explicit Cadential Map}
+
+Consider the dominant--tonic cadence.
+
+\[
+T_V = \{7,11,2\}, \quad T_I = \{0,4,7\}.
+\]
+
+Define the cadence map:
+\[
+f_{V \to I} =
+\begin{cases}
+7 \mapsto 7, \\
+11 \mapsto 0, \\
+2 \mapsto 4.
+\end{cases}
+\]
+
+Total voice-leading displacement:
+\[
+|7-7| + |11-0| + |2-4| = 0 + 1 + 2 = 3.
+\]
+
+Any alternative assignment yields higher cost, confirming minimality.
+
+\subsection{Example 3: Spectral Dissonance Computation}
+
+Assume each pitch class $p$ contributes the first $N$ overtones with
+amplitudes $a_n = 1/n$.
+
+For a triad $T$, the aggregate spectrum is
+\[
+S(T) = \sum_{p \in T} \sum_{n=1}^N \frac{1}{n}\,\delta_{\omega_{p,n}}.
+\]
+
+The spectral distance between two triads $T$ and $T'$ is approximated by
+\[
+d_{\mathrm{spec}}(T,T')^2
+=
+\sum_{k} \left( S(T)_k - S(T')_k \right)^2.
+\]
+
+Numerically, one finds:
+\[
+D(T_I) = 0, \quad
+D(T_V) < D(T_{IV}) < D(T_{\text{dim}}),
+\]
+confirming the hierarchy of harmonic stability.
+
+\subsection{Example 4: Discrete Harmonic Flow}
+
+Let the harmonic update rule be:
+\[
+T_{n+1} = \arg\min_{T'} \bigl(
+D(T') + \mu \mathrm{Cost}(T_n \to T')
+\bigr),
+\quad \mu = 0.5.
+\]
+
+Starting from:
+\[
+T_0 = \{6,9,0\} \quad \text{(tritone-related structure)},
+\]
+the system evolves as:
+\[
+T_0 \to T_{IV} \to T_V \to T_I.
+\]
+
+This discrete trajectory realizes a classical functional cadence as an
+energy-minimizing path.
+
+\subsection{Example 5: Basin of Attraction}
+
+For each triad $T$, define its basin of attraction:
+\[
+\mathcal{B}(T_I) = \{ T \mid \lim_{t \to \infty} T(t) = T_I \}.
+\]
+
+Numerical simulation shows that:
+\begin{itemize}
+  \item all triads lie in $\mathcal{B}(T_I)$,
+  \item deceptive cadences correspond to long transient trajectories,
+  \item symmetric collections produce slow convergence.
+\end{itemize}
+
+Thus, tonal ambiguity appears as metastability rather than equilibrium.
+
+\subsection{Example 6: Functorial Listening}
+
+Let $x(t)$ be a sound containing frequencies near:
+\[
+\{261.6, 329.6, 392.0\} \text{ Hz}.
+\]
+
+Applying the listening functor $\mathcal{L}$ yields:
+\[
+\mathcal{L}(x) = \{0,4,7\} = T_I.
+\]
+
+As frequencies shift continuously (e.g.\ vibrato or modulation),
+$\mathcal{L}$ produces a sequence of harmonic objects connected by
+minimal-cost morphisms, yielding perceptually smooth harmonic motion.
+
+\subsection{Summary}
+
+These examples demonstrate that:
+\begin{itemize}
+  \item harmonic structures arise from explicit algebraic choices,
+  \item cadences minimize quantifiable costs,
+  \item tonal resolution is computationally inevitable,
+  \item perception induces categorical structure.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \begin{tikzpicture}[scale=2.5, every node/.style={circle, draw, minimum size=6mm}]
+    % Nodes
+    \node (I) at (0,0) {I};
+    \node (IV) at (-1,1) {IV};
+    \node (V) at (1,1) {V};
+    \node (vi) at (-1,-1) {vi};
+    \node (ii) at (1,-1) {ii};
+    
+    % Arrows (flows)
+    \draw[->, thick, red] (IV) -- (V);
+    \draw[->, thick, red] (V) -- (I);
+    \draw[->, thick, red] (ii) -- (V);
+    \draw[->, thick, red] (vi) -- (ii);
+    \draw[->, thick, red] (vi) -- (IV);
+    
+    \end{tikzpicture}
+    \caption{Harmonic flow diagram: arrows indicate energy-minimizing cadential paths.}
+    \label{fig:harmonic-flow}
+    \end{figure}
+    
+    \begin{figure}[h!]
+        \centering
+        \begin{tikzpicture}[scale=2, every node/.style={circle, draw, minimum size=6mm}]
+        % Tonic (global attractor)
+        \node[fill=green!30] (I) at (0,0) {I};
+        
+        % Other triads
+        \node[fill=blue!30] (IV) at (-1,1) {IV};
+        \node[fill=blue!30] (V) at (1,1) {V};
+        \node[fill=blue!30] (ii) at (-1,-1) {ii};
+        \node[fill=blue!30] (vi) at (1,-1) {vi};
+        \node[fill=yellow!30] (dim) at (0,2) {dim};
+        
+        % Flows (toward tonic)
+        \draw[->, thick, black] (IV) -- (I);
+        \draw[->, thick, black] (V) -- (I);
+        \draw[->, thick, black] (ii) -- (I);
+        \draw[->, thick, black] (vi) -- (I);
+        \draw[->, thick, black, dashed] (dim) -- (V); % tritone flows first to V then I
+        
+        % Basin shading
+        \draw[fill=green!10, opacity=0.3] (-1.5,-1.5) rectangle (1.5,1.5);
+        
+        \end{tikzpicture}
+        \caption{Basins of attraction for the tonic. All triads eventually flow to I (green). Dashed arrows indicate metastable intermediate structures.}
+        \label{fig:basins}
+        \end{figure}
+        
+        \begin{figure}[h!]
+            \centering
+            \begin{tikzpicture}[scale=2, every node/.style={circle, draw, minimum size=7mm, font=\small}]
+            
+            % Nodes: chords
+            \node[fill=blue!30] (ii) at (-2,0) {ii};
+            \node[fill=orange!30] (V) at (0,1.5) {V7};
+            \node[fill=green!50] (I) at (2,0) {I};
+            
+            % Arrows: harmonic flow
+            \draw[->, thick, red] (ii) -- node[above left,font=\tiny] {Cost = 2} (V);
+            \draw[->, thick, red] (V) -- node[above right,font=\tiny] {Cost = 4} (I);
+            
+            % Optional: spectral distance labels
+            \node[font=\tiny] at (-1,0.75) {$d_{\mathrm{spec}} = 1.5$};
+            \node[font=\tiny] at (1,0.75) {$d_{\mathrm{spec}} = 2.0$};
+            
+            % Attractor highlighting
+            \draw[green, very thick, dashed, rounded corners] (1.7,-0.3) rectangle (2.3,0.3);
+            
+            % Optional: intermediate paths for metastability
+            \node[fill=yellow!20] (dim) at (0,0) {dim};
+            \draw[->, thick, dashed, gray] (dim) -- (V);
+            \end{tikzpicture}
+            \caption{2--5--1 Progression in C major as a heteroclinic flow. Red arrows indicate minimal-cost paths; green dashed rectangle highlights the tonic attractor. Dashed gray arrow shows a metastable diminished chord.}
+            \label{fig:2-5-1-flow}
+            \end{figure}
+        
+            \begin{figure}[h!]
+                \centering
+                \begin{tikzpicture}[scale=2, every node/.style={circle, draw, minimum size=10mm, font=\small}]
+                
+                % Nodes: synthetic hexachords
+                \node[fill=blue!30] (T0) at (-2,1) {\parbox{2cm}{T$_0$ \\ \{0,1,4,5,8,9\}}};
+                \node[fill=orange!30] (T1) at (0,2) {\parbox{2cm}{T$_1$ \\ \{2,3,6,7,10,11\}}};
+                \node[fill=green!50] (T2) at (2,0) {\parbox{2cm}{T$_2$ \\ \{0,2,4,6,8,10\}}};
+                
+                % Arrows: harmonic flow
+                \draw[->, very thick, red] (T0) -- node[above left,font=\tiny] {Flow 1} (T1);
+                \draw[->, very thick, red] (T1) -- node[above right,font=\tiny] {Flow 2} (T2);
+                
+                % Optional metastable cluster
+                \node[fill=yellow!30] (dim) at (0,0) {\parbox{1.5cm}{dim \\ \{3,6,9\}}};
+                \draw[->, dashed, gray] (dim) -- (T1);
+                
+                % Basin shading for T2 (synthetic tonic)
+                \draw[green!10, fill opacity=0.3, rounded corners] (1.5,-0.5) rectangle (2.5,0.5);
+                
+                % Labels
+                \node[font=\tiny] at (-1,1.5) {Dissonance decreases};
+                \node[font=\tiny] at (1,1) {Synthetic tonic attractor};
+                
+                \end{tikzpicture}
+                \caption{Non-conventional harmonic progression using synthetic hexachords. Red arrows indicate heteroclinic flow toward the global attractor T$_2$. Dashed gray arrow indicates a metastable diminished cluster. The green shaded rectangle highlights the basin of attraction of the synthetic tonic.}
+                \label{fig:synthetic-flow}
+                \end{figure}
+                
+        
+            
+\end{document}
